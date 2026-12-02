@@ -8,7 +8,7 @@ Un gros transfert d'imagerie médicale dégrade-t-il la surveillance des patient
 
 ## Architecture
 
-- **VM1** (192.168.192.10) : cœur 5G Open5GS (AMF, SMF, UPF), WebUI (port 9999), serveurs hospitaliers simulés, InfluxDB et Grafana.
+- **VM1** (192.168.192.10) : cœur 5G Open5GS (AMF, SMF, UPF, NRF), WebUI (port 9999), serveurs hospitaliers simulés, InfluxDB et Grafana.
 - **VM2** (192.168.192.20) : UERANSIM (gNB et UE simulés) et générateurs de trafic.
 - Chemin des données : UE -> gNB -> cœur 5G -> serveurs.
 
@@ -22,18 +22,16 @@ Serveurs de test (sur l'interface ogstun, 10.45.0.1) :
 
 ## Équipe et rôles
 
-Chaque personne a une partie technique, rédige la section du rapport sur son bloc et présente ce bloc à la soutenance.
+Chaque personne rédige la section du rapport sur son bloc et présente ce bloc à la soutenance.
 
-| Personne | Nom | Rôle | Parties techniques | Dossiers |
-|---|---|---|---|---|
-| P1 | | Slicing côté cœur Open5GS | Configurer les 2 tranches (smf, upf, amf, nssf : DNN, S-NSSAI, sous-réseaux) ; test d'isolation entre tranches (iptables) ; capture du trafic GTP-U (tcpdump) ; dépôt GitHub et README | configs/open5gs/ |
-| P2 | | Trafic et scénarios | Adapter et automatiser les scripts ; lancer les scénarios A à E ; export vers InfluxDB ; diapositives | scripts/, scenarios/ |
-| P3 | | QoS et monitoring | tc / HTB : congestion et priorité par tranche ; scénario E ; InfluxDB, Grafana et tableaux de bord | qos/, monitoring/ |
-| P4 | | Accès, UE et analyse | Abonnés avec tranches (MongoDB) ; configuration des UE et du gNB par tranche ; 50 UE ; test d'authentification (mauvaise clé rejetée) ; graphiques, analyse, assemblage du rapport | configs/ueransim/, results/ |
+| Rôle | Nom | Part 5G | Autres responsabilités |
+|---|---|---|---|
+| **P1 : Cœur 5G** | Rania Sorkah | Installation d'Open5GS (AMF, SMF, UPF, NRF), PLMN/TAC, interfaces N2 et N3 | Serveurs hospitaliers (supervision, PACS simulé) |
+| **P2 : Accès et équipements** | Soukaina El Katib | UERANSIM (gNB, UE), création des abonnés (IMSI, clés, jusqu'à 50), établissement des sessions PDU, interfaces uesimtun | Générateurs de trafic liés aux UE (moniteurs, imagerie, vidéo) |
+| **P3 : Slicing et QoS** | Touria Zakaria | S-NSSAI et DNN dans le cœur et dans les UE, pools d'adresses par slice, profils QoS des abonnés (5QI, AMBR) | tc / HTB / netem, placement du goulot d'étranglement |
+| **P4 : Observabilité 5G et monitoring** | Hamza Chouay | Captures de la signalisation et du plan usager (NGAP, PFCP, GTP-U) avec tcpdump et Wireshark, vérification que chaque UE est dans la bonne slice, suivi des UE enregistrés et des sessions PDU | Scripts de mesure, InfluxDB, Grafana, statistiques, graphiques |
 
-Chaîne du projet : P1 sépare les flux, P4 y place les équipements, P3 les priorise, P2 mesure l'effet.
-
-## Paramètres communs du slicing (P1 et P4)
+## Paramètres du slicing (proposition, à valider par P3 avec P2)
 
 | | Monitoring | Imagerie |
 |---|---|---|
@@ -41,7 +39,7 @@ Chaîne du projet : P1 sépare les flux, P4 y place les équipements, P3 les pri
 | DNN | monitoring | imagerie |
 | Sous-réseau | 10.45.1.0/24 | 10.45.2.0/24 |
 
-La vidéo de téléconsultation est rattachée à la tranche imagerie (à confirmer).
+La vidéo de téléconsultation est rattachée à la tranche imagerie (à confirmer). La tranche d'origine (DNN internet, 10.45.0.0/24) est conservée pour les scénarios sans slicing.
 
 ## Structure du dépôt
 
@@ -49,8 +47,8 @@ La vidéo de téléconsultation est rattachée à la tranche imagerie (à confir
 - `configs/ueransim/` : configurations du gNB et des UE
 - `scripts/` : serveurs et clients de trafic, script de synthèse
 - `scenarios/` : scripts des scénarios A à E
-- `qos/` : scripts tc / HTB
-- `monitoring/` : InfluxDB et Grafana
+- `qos/` : scripts tc / HTB / netem
+- `monitoring/` : InfluxDB, Grafana, scripts de mesure
 - `results/` : fichiers CSV de résultats et graphiques
 - `docs/` : décisions communes (format des CSV, seuils de QoS)
 - `rapport/` : sections du rapport et captures
@@ -59,7 +57,7 @@ La vidéo de téléconsultation est rattachée à la tranche imagerie (à confir
 
 1. VM1 : vérifier les services
 
-        sudo systemctl is-active mongod open5gs-amfd open5gs-smfd open5gs-upfd open5gs-webui
+        sudo systemctl is-active mongod open5gs-nrfd open5gs-amfd open5gs-smfd open5gs-upfd open5gs-webui
 
 2. VM1 : lancer les serveurs de test
 
@@ -87,7 +85,7 @@ La vidéo de téléconsultation est rattachée à la tranche imagerie (à confir
 - **D** : cohabitation avec slicing (mêmes conditions que C)
 - **E** : limites de l'isolation (charge d'imagerie croissante)
 
-Chaque scénario est répété 5 fois. Les débits seront adaptés à la capacité réelle du réseau virtualisé (environ 70 à 80 Mbit/s mesurés sans limite).
+Chaque scénario est répété 5 fois. Les débits seront adaptés à la capacité réelle du réseau virtualisé (environ 70 à 80 Mbit/s mesurés sans limite). Le responsable de l'exécution de chaque scénario reste à préciser en équipe.
 
 ## Résultats de référence (sans congestion)
 
