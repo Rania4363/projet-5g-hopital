@@ -8,7 +8,7 @@ Un gros transfert d'imagerie médicale dégrade-t-il la surveillance des patient
 
 ## Architecture
 
-- **VM1** (192.168.192.10) : cœur 5G Open5GS (AMF, SMF, UPF), WebUI (port 9999), serveurs hospitaliers simulés.
+- **VM1** (192.168.192.10) : cœur 5G Open5GS (AMF, SMF, UPF), WebUI (port 9999), serveurs hospitaliers simulés, InfluxDB et Grafana.
 - **VM2** (192.168.192.20) : UERANSIM (gNB et UE simulés) et générateurs de trafic.
 - Chemin des données : UE -> gNB -> cœur 5G -> serveurs.
 
@@ -20,6 +20,29 @@ Serveurs de test (sur l'interface ogstun, 10.45.0.1) :
 | 5002 | Imagerie (PACS simulé, mesure du débit) | TCP |
 | 5003 | Vidéo (perte, débit, gigue) | UDP |
 
+## Équipe et rôles
+
+Chaque personne a une partie technique, rédige la section du rapport sur son bloc et présente ce bloc à la soutenance.
+
+| Personne | Nom | Rôle | Parties techniques | Dossiers |
+|---|---|---|---|---|
+| P1 | | Slicing côté cœur Open5GS | Configurer les 2 tranches (smf, upf, amf, nssf : DNN, S-NSSAI, sous-réseaux) ; test d'isolation entre tranches (iptables) ; capture du trafic GTP-U (tcpdump) ; dépôt GitHub et README | configs/open5gs/ |
+| P2 | | Trafic et scénarios | Adapter et automatiser les scripts ; lancer les scénarios A à E ; export vers InfluxDB ; diapositives | scripts/, scenarios/ |
+| P3 | | QoS et monitoring | tc / HTB : congestion et priorité par tranche ; scénario E ; InfluxDB, Grafana et tableaux de bord | qos/, monitoring/ |
+| P4 | | Accès, UE et analyse | Abonnés avec tranches (MongoDB) ; configuration des UE et du gNB par tranche ; 50 UE ; test d'authentification (mauvaise clé rejetée) ; graphiques, analyse, assemblage du rapport | configs/ueransim/, results/ |
+
+Chaîne du projet : P1 sépare les flux, P4 y place les équipements, P3 les priorise, P2 mesure l'effet.
+
+## Paramètres communs du slicing (P1 et P4)
+
+| | Monitoring | Imagerie |
+|---|---|---|
+| SST | 2 | 1 |
+| DNN | monitoring | imagerie |
+| Sous-réseau | 10.45.1.0/24 | 10.45.2.0/24 |
+
+La vidéo de téléconsultation est rattachée à la tranche imagerie (à confirmer).
+
 ## Structure du dépôt
 
 - `configs/open5gs/` : configurations du cœur 5G
@@ -28,7 +51,7 @@ Serveurs de test (sur l'interface ogstun, 10.45.0.1) :
 - `scenarios/` : scripts des scénarios A à E
 - `qos/` : scripts tc / HTB
 - `monitoring/` : InfluxDB et Grafana
-- `results/` : fichiers CSV de résultats
+- `results/` : fichiers CSV de résultats et graphiques
 - `docs/` : décisions communes (format des CSV, seuils de QoS)
 - `rapport/` : sections du rapport et captures
 
@@ -64,18 +87,9 @@ Serveurs de test (sur l'interface ogstun, 10.45.0.1) :
 - **D** : cohabitation avec slicing (mêmes conditions que C)
 - **E** : limites de l'isolation (charge d'imagerie croissante)
 
-Chaque scénario est répété 5 fois.
+Chaque scénario est répété 5 fois. Les débits seront adaptés à la capacité réelle du réseau virtualisé (environ 70 à 80 Mbit/s mesurés sans limite).
 
-## Répartition des tâches
-
-| Personne | Bloc | Nom |
-|---|---|---|
-| P1 | Réseau 5G et slicing | |
-| P2 | Trafic et scénarios | |
-| P3 | QoS et isolation | |
-| P4 | Monitoring et analyse | |
-
-## Résultats de référence (1 puis 10 UE, sans congestion)
+## Résultats de référence (sans congestion)
 
 | Mesure | Résultat |
 |---|---|
