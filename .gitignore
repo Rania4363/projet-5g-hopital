@@ -1,0 +1,7 @@
+*.log
+nohup.out
+__pycache__/
+*.pyc
+*.ova
+*.ovf
+*.vmdk
