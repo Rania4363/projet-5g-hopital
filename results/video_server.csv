@@ -1,0 +1,2 @@
+timestamp,ue_ip,sent,received,loss_pct,throughput_mbps,jitter_ms
+1795810528.455,10.45.0.2,8333,8333,0.0,4.001,0.44
