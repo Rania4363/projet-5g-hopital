@@ -1,3 +1,0 @@
-udp   UNCONN 0      0           10.45.0.1:5001       0.0.0.0:*    users:(("python3",pid=3019,fd=3))        
-udp   UNCONN 0      0           10.45.0.1:5003       0.0.0.0:*    users:(("python3",pid=3021,fd=3))        
-tcp   LISTEN 0      64          10.45.0.1:5002       0.0.0.0:*    users:(("python3",pid=3020,fd=3))        

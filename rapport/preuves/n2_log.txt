@@ -1,6 +1,0 @@
-12/05 18:47:33.392: [amf] INFO: gNB-N2 accepted[192.168.192.20] in master_sm module (../src/amf/amf-sm.c:818)
-12/05 18:47:33.413: [amf] INFO: [Added] Number of gNBs is now 1 (../src/amf/context.c:1277)
-12/05 18:55:43.517: [amf] INFO: [Removed] Number of gNBs is now 0 (../src/amf/context.c:1305)
-12/05 18:55:57.200: [amf] INFO: gNB-N2 accepted[192.168.192.20]:42307 in ng-path module (../src/amf/ngap-sctp.c:113)
-12/05 18:55:57.201: [amf] INFO: gNB-N2 accepted[192.168.192.20] in master_sm module (../src/amf/amf-sm.c:818)
-12/05 18:55:57.237: [amf] INFO: [Added] Number of gNBs is now 1 (../src/amf/context.c:1277)
