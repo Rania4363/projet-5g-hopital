@@ -1,0 +1,27 @@
+36-    - plmn_id:
+37-        mcc: 999
+38-        mnc: 70
+39-      tac: 1
+40:  plmn_support:
+41-    - plmn_id:
+42-        mcc: 999
+43-        mnc: 70
+44-      s_nssai:
+45-        - sst: 1
+46-  security:
+47-    integrity_order : [ NIA2, NIA1, NIA0 ]
+48-    ciphering_order : [ NEA0, NEA1, NEA2 ]
+--
+268-#        mnc: 09
+269-#      tac: [70, 80]
+270-#
+271-#  o PLMN Support
+272:#  plmn_support:
+273-#    - plmn_id:
+274-#        mcc: 999
+275-#        mnc: 70
+276-#      s_nssai:
+277-#        - sst: 1
+278-#          sd: 010000
+279-#    - plmn_id:
+280-#        mcc: 999

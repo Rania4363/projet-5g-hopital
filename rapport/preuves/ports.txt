@@ -1,0 +1,8 @@
+udp   UNCONN 0      0                                       127.0.0.4:8805             0.0.0.0:*    users:(("open5gs-smfd",pid=1075,fd=15))                                         
+udp   UNCONN 0      0                                       127.0.0.6:8805             0.0.0.0:*    users:(("open5gs-sgwud",pid=1073,fd=6))                                         
+udp   UNCONN 0      0                                       127.0.0.3:8805             0.0.0.0:*    users:(("open5gs-sgwcd",pid=1072,fd=7))                                         
+udp   UNCONN 0      0                                       127.0.0.7:8805             0.0.0.0:*    users:(("open5gs-upfd",pid=1077,fd=7))                                          
+udp   UNCONN 0      0                                       127.0.0.4:2152             0.0.0.0:*    users:(("open5gs-smfd",pid=1075,fd=14))                                         
+udp   UNCONN 0      0                                       127.0.0.6:2152             0.0.0.0:*    users:(("open5gs-sgwud",pid=1073,fd=7))                                         
+udp   UNCONN 0      0                                  192.168.192.10:2152             0.0.0.0:*    users:(("open5gs-upfd",pid=1077,fd=8))                                          
+sctp  LISTEN 0      5                                  192.168.192.10:38412            0.0.0.0:*    users:(("open5gs-amfd",pid=2564,fd=10))                                         
