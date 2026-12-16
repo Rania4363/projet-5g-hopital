@@ -16,9 +16,9 @@ homeNetworkPublicKeyId: 1
 routingIndicator: '0000'
 
 # Permanent subscription key
-key: '465B5CE8B199B49FAA5F0A2EE238A6BC'
+key: 'REMPLACER_PAR_LA_CLE_LOCALE'
 # Operator code (OP or OPC) of the UE
-op: 'E8ED289DEBA952E4283B54E88E6183CA'
+op: 'REMPLACER_PAR_LE_CODE_OPERATEUR_LOCAL'
 # This value specifies the OP type and it can be either 'OP' or 'OPC'
 opType: 'OPC'
 # Authentication Management Field (AMF) value
@@ -32,14 +32,14 @@ imeiSv: '4370816125816151'
 tunNetmask: '255.255.255.0'
 
 # Create the UE TUN interface inside a dedicated Linux network namespace.
-useNamespace: false
+useNamespace: true
 
 # Optional prefix used when deriving the namespace name.
 nsNamePrefix: 'ueransim'
 
 # List of gNB IP addresses for Radio Link Simulation
 gnbSearchList:
-  - 192.168.192.20      # IP de VM2 (là où tourne le gNB)
+  - 127.0.0.1      # IP de VM2 (là où tourne le gNB)
 
 # UAC Access Identities Configuration
 uacAic:

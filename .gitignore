@@ -5,3 +5,11 @@ __pycache__/
 *.ova
 *.ovf
 *.vmdk
+
+# Environnements locaux et secrets
+.vagrant/
+.env
+.env.*
+!.env.example
+configs-local/
+*-local.yaml
