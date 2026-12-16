@@ -112,3 +112,57 @@ Le résultat est enregistré dans :
 - Taux de réussite : 100 %
 
 Il s'agit d'une simulation 5G avec UERANSIM dans un environnement virtualisé, et non d'une mesure radio d'un réseau 5G réel.
+
+## 12. Création de l'environnement avec Vagrant
+
+### Objectif
+
+Vagrant permet d'automatiser la création de la machine virtuelle utilisée
+par le projet. Il facilite la mise en place d'un environnement de base
+similaire pour tous les membres de l'équipe.
+
+Le fichier `Vagrantfile`, situé à la racine du dépôt, définit les paramètres
+de la machine virtuelle.
+
+### Configuration matérielle
+
+- Système : Ubuntu Server 24.04
+- Box : bento/ubuntu-24.04
+- Nom de la VM : ubuntu-server
+- Disque principal : 50 Go
+- Mémoire RAM : 6 Go
+- Processeurs : 2 vCPU
+- Hyperviseur : VMware Workstation
+
+### Prérequis
+
+Chaque membre doit installer :
+- VMware Workstation
+- Vagrant
+- Le fournisseur VMware de Vagrant et ses composants requis
+
+### Création et démarrage
+
+Depuis le dossier du projet sur Windows, contenant le Vagrantfile :
+
+    vagrant up
+
+Pour accéder à Ubuntu :
+
+    vagrant ssh
+
+Pour arrêter la machine virtuelle :
+
+    vagrant halt
+
+### Rôle et limites de Vagrant
+
+Vagrant automatise la création de la machine virtuelle et définit ses
+ressources matérielles.
+
+Le Vagrantfile ne réalise pas l'installation d'Open5GS ni d'UERANSIM.
+Ces composants doivent être installés et configurés séparément en suivant
+les instructions de reproduction du projet.
+
+Les configurations locales contenant les paramètres sensibles restent
+sur chaque machine et ne doivent pas être publiées sur GitHub.

@@ -1,18 +1,18 @@
-#!/bin/bash
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
 
-UE_DIR="$HOME/UERANSIM"
-CONFIG="$HOME/projets-5g/projet-5g-hopital/configs/ueransim/mon-gnb.yaml"
+UERANSIM="$HOME/UERANSIM"
+CONFIG="$HOME/projets-5g/configs-local/gnb-local.yaml"
 
-if [ ! -x "$UE_DIR/build/nr-gnb" ]; then
-    echo "ERREUR : UERANSIM n'est pas compilé."
+if [[ ! -x "$UERANSIM/build/nr-gnb" ]]; then
+    echo "Erreur : nr-gnb introuvable. Compiler UERANSIM."
     exit 1
 fi
 
-if [ ! -f "$CONFIG" ]; then
-    echo "ERREUR : configuration gNB introuvable."
+if [[ ! -f "$CONFIG" ]]; then
+    echo "Erreur : configuration locale gNB introuvable : $CONFIG"
     exit 1
 fi
 
 echo "Démarrage du gNB..."
-sudo "$UE_DIR/build/nr-gnb" -c "$CONFIG"
+sudo "$UERANSIM/build/nr-gnb" -c "$CONFIG"
