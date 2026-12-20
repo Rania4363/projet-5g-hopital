@@ -1,0 +1,5 @@
+limite_mbps,taille_mo,essais,duree_moy_s,duree_min_s,duree_max_s,debit_moy_mbps,debit_ecart_type,debit_sur_limite_pct,essais_sous_30s
+5,100.0,5,174.08,174.08,174.08,4.82,0.0,96.4,0/5
+20,100.0,5,43.59,43.52,43.69,19.24,0.03,96.2,0/5
+50,100.0,5,28.87,28.39,29.48,29.06,0.35,58.1,5/5
+100,100.0,5,28.51,27.96,29.12,29.43,0.44,29.4,5/5
