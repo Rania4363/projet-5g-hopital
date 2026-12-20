@@ -1,0 +1,74 @@
+== 100M_r1 deja fait, on saute
+===== 100M _r2 =====
+Envoyes: 30  Perdus: 0 (0.0 %)
+RTT ms  min=0.56  moy=1.99  max=6.83
+Resultats ecrits dans results/E_monitoring_100M_r2.csv
+--- iperf3 (imagerie 100M)
+[  5]   0.00-45.00  sec   536 MBytes   100 Mbits/sec  0.000 ms  0/417317 (0%)  sender
+[  5]   0.00-45.00  sec   261 MBytes  48.7 Mbits/sec  0.273 ms  213021/416290 (51%)  receiver
+
+iperf Done.
+===== 100M _r3 =====
+Envoyes: 30  Perdus: 0 (0.0 %)
+RTT ms  min=0.55  moy=1.62  max=9.17
+Resultats ecrits dans results/E_monitoring_100M_r3.csv
+--- iperf3 (imagerie 100M)
+[  5]   0.00-45.00  sec   536 MBytes   100 Mbits/sec  0.000 ms  0/417316 (0%)  sender
+[  5]   0.00-45.00  sec   259 MBytes  48.3 Mbits/sec  0.229 ms  214764/416283 (52%)  receiver
+
+iperf Done.
+===== 150M _r1 =====
+Envoyes: 30  Perdus: 0 (0.0 %)
+RTT ms  min=0.67  moy=1.15  max=2.46
+Resultats ecrits dans results/E_monitoring_150M_r1.csv
+--- iperf3 (imagerie 150M)
+[  5]   0.00-45.01  sec   805 MBytes   150 Mbits/sec  0.000 ms  0/626014 (0%)  sender
+[  5]   0.00-45.00  sec   263 MBytes  48.9 Mbits/sec  0.287 ms  420252/624465 (67%)  receiver
+
+iperf Done.
+===== 150M _r2 =====
+Envoyes: 30  Perdus: 0 (0.0 %)
+RTT ms  min=0.69  moy=1.59  max=7.31
+Resultats ecrits dans results/E_monitoring_150M_r2.csv
+--- iperf3 (imagerie 150M)
+[  5]   0.00-45.00  sec   805 MBytes   150 Mbits/sec  0.000 ms  0/625976 (0%)  sender
+[  5]   0.00-45.00  sec   262 MBytes  48.8 Mbits/sec  0.299 ms  420936/624433 (67%)  receiver
+
+iperf Done.
+===== 150M _r3 =====
+Envoyes: 30  Perdus: 0 (0.0 %)
+RTT ms  min=0.56  moy=1.35  max=6.09
+Resultats ecrits dans results/E_monitoring_150M_r3.csv
+--- iperf3 (imagerie 150M)
+[  5]   0.00-45.01  sec   805 MBytes   150 Mbits/sec  0.000 ms  0/625991 (0%)  sender
+[  5]   0.00-45.00  sec   262 MBytes  48.9 Mbits/sec  0.307 ms  420315/624434 (67%)  receiver
+
+iperf Done.
+===== 200M _r1 =====
+Envoyes: 30  Perdus: 0 (0.0 %)
+RTT ms  min=0.72  moy=1.83  max=11.75
+Resultats ecrits dans results/E_monitoring_200M_r1.csv
+--- iperf3 (imagerie 200M)
+[  5]   0.00-45.00  sec  1.05 GBytes   200 Mbits/sec  0.000 ms  0/834632 (0%)  sender
+[  5]   0.00-45.00  sec   263 MBytes  49.0 Mbits/sec  0.353 ms  628151/832591 (75%)  receiver
+
+iperf Done.
+===== 200M _r2 =====
+Envoyes: 30  Perdus: 0 (0.0 %)
+RTT ms  min=0.58  moy=1.28  max=3.89
+Resultats ecrits dans results/E_monitoring_200M_r2.csv
+--- iperf3 (imagerie 200M)
+[  5]   0.00-45.00  sec  1.05 GBytes   200 Mbits/sec  0.000 ms  0/834647 (0%)  sender
+[  5]   0.00-45.00  sec   263 MBytes  49.0 Mbits/sec  0.312 ms  628164/832576 (75%)  receiver
+
+iperf Done.
+===== 200M _r3 =====
+Envoyes: 30  Perdus: 0 (0.0 %)
+RTT ms  min=0.73  moy=1.39  max=2.73
+Resultats ecrits dans results/E_monitoring_200M_r3.csv
+--- iperf3 (imagerie 200M)
+[  5]   0.00-45.01  sec  1.05 GBytes   200 Mbits/sec  0.000 ms  0/834711 (0%)  sender
+[  5]   0.00-45.00  sec   263 MBytes  49.0 Mbits/sec  0.365 ms  628266/832640 (75%)  receiver
+
+iperf Done.
+Scénario E terminé

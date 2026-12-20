@@ -17,6 +17,7 @@ amfConfigs:
 # List of supported S-NSSAIs by this gNB
 slices:
   - sst: 1
+  - sst: 2
 
 # Indicates whether or not SCTP stream number errors should be ignored.
 ignoreStreamIds: true
