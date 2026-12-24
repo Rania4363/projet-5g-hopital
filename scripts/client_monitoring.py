@@ -23,12 +23,16 @@ for seq in range(a.count):
     payload = struct.pack("!I", seq).ljust(a.size, b"\0")
     s.sendto(payload, (a.server, a.port))
     rtt = None
-    try:
-        data, _ = s.recvfrom(2048)
+    deadline = t0 + a.timeout
+    while (left := deadline - time.perf_counter()) > 0:
+        s.settimeout(left)
+        try:
+            data, _ = s.recvfrom(2048)
+        except socket.timeout:
+            break
         if struct.unpack("!I", data[:4])[0] == seq:
             rtt = (time.perf_counter() - t0) * 1000
-    except socket.timeout:
-        pass
+            break
     rows.append((seq, time.time(), "" if rtt is None else round(rtt, 3), 0 if rtt is not None else 1))
     if rtt is not None:
         rtts.append(rtt)

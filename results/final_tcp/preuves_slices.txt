@@ -1,0 +1,292 @@
+=== mer. 23 déc. 2026 22:23:31 UTC
+--- Slices, DNN, 5QI, ARP, AMBR de l'abonné 001
+{
+  imsi: '999700000000001',
+  slice: [
+    {
+      _id: ObjectId('6b233afce5e4ef2604d6cb80'),
+      sst: 1,
+      default_indicator: true,
+      session: [
+        {
+          qos: {
+            arp: {
+              priority_level: 8,
+              pre_emption_capability: 1,
+              pre_emption_vulnerability: 1
+            },
+            index: 9
+          },
+          ambr: {
+            downlink: {
+              value: 1,
+              unit: 3
+            },
+            uplink: {
+              value: 1,
+              unit: 3
+            }
+          },
+          _id: ObjectId('6b233afce5e4ef2604d6cb81'),
+          name: 'internet',
+          type: 3,
+          pcc_rule: []
+        },
+        {
+          qos: {
+            arp: {
+              priority_level: 8,
+              pre_emption_capability: 1,
+              pre_emption_vulnerability: 1
+            },
+            index: 9
+          },
+          ambr: {
+            downlink: {
+              value: 1,
+              unit: 3
+            },
+            uplink: {
+              value: 1,
+              unit: 3
+            }
+          },
+          _id: ObjectId('6b2777ddbb32f406b6bef172'),
+          name: 'imagerie',
+          type: 1,
+          pcc_rule: []
+        }
+      ]
+    },
+    {
+      _id: ObjectId('6b2777ddbb32f406b6bef173'),
+      sst: 2,
+      session: [
+        {
+          qos: {
+            arp: {
+              priority_level: 1,
+              pre_emption_capability: 2,
+              pre_emption_vulnerability: 1
+            },
+            index: 5
+          },
+          ambr: {
+            downlink: {
+              value: 10,
+              unit: 2
+            },
+            uplink: {
+              value: 10,
+              unit: 2
+            }
+          },
+          _id: ObjectId('6b2777ddbb32f406b6bef174'),
+          name: 'monitoring',
+          type: 1,
+          pcc_rule: []
+        }
+      ]
+    }
+  ]
+}
+--- Adresses : UE moniteur 1 (slice monitoring) et UE imagerie 51 (slice imagerie)
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+uesimtun0        UNKNOWN        10.45.1.13/24 fe80::ef97:867f:9855:dd14/64 
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+uesimtun0        UNKNOWN        10.45.2.12/24 fe80::f19c:53c5:12d9:c3a7/64 
+--- Configuration Open5GS (PLMN, TAC, SST, DNN, pools)
+/etc/open5gs/amf.yaml:29:    - plmn_id:
+/etc/open5gs/amf.yaml:30:        mcc: 999
+/etc/open5gs/amf.yaml:31:        mnc: 70
+/etc/open5gs/amf.yaml:36:    - plmn_id:
+/etc/open5gs/amf.yaml:37:        mcc: 999
+/etc/open5gs/amf.yaml:38:        mnc: 70
+/etc/open5gs/amf.yaml:39:      tac: 1
+/etc/open5gs/amf.yaml:40:  plmn_support:
+/etc/open5gs/amf.yaml:41:    - plmn_id:
+/etc/open5gs/amf.yaml:42:        mcc: 999
+/etc/open5gs/amf.yaml:43:        mnc: 70
+/etc/open5gs/amf.yaml:45:        - sst: 1
+/etc/open5gs/amf.yaml:46:        - sst: 2
+/etc/open5gs/amf.yaml:216:#    - plmn_id:
+/etc/open5gs/amf.yaml:217:#        mcc: 999
+/etc/open5gs/amf.yaml:218:#        mnc: 70
+/etc/open5gs/amf.yaml:223:#    - plmn_id:
+/etc/open5gs/amf.yaml:224:#        mcc: 001
+/etc/open5gs/amf.yaml:225:#        mnc: 01
+/etc/open5gs/amf.yaml:232:#    - plmn_id:
+/etc/open5gs/amf.yaml:233:#        mcc: 001
+/etc/open5gs/amf.yaml:234:#        mnc: 01
+/etc/open5gs/amf.yaml:235:#      tac: [1, 3, 5]
+/etc/open5gs/amf.yaml:237:#    - plmn_id:
+/etc/open5gs/amf.yaml:238:#        mcc: 002
+/etc/open5gs/amf.yaml:239:#        mnc: 02
+/etc/open5gs/amf.yaml:240:#      tac: [6-10, 15-18]
+/etc/open5gs/amf.yaml:242:#    - plmn_id:
+/etc/open5gs/amf.yaml:243:#        mcc: 003
+/etc/open5gs/amf.yaml:244:#        mnc: 03
+/etc/open5gs/amf.yaml:245:#      tac: 20
+/etc/open5gs/amf.yaml:246:#    - plmn_id:
+/etc/open5gs/amf.yaml:247:#        mcc: 004
+/etc/open5gs/amf.yaml:248:#        mnc: 04
+/etc/open5gs/amf.yaml:249:#      tac: 21
+/etc/open5gs/amf.yaml:251:#    - plmn_id:
+/etc/open5gs/amf.yaml:252:#        mcc: 005
+/etc/open5gs/amf.yaml:253:#        mnc: 05
+/etc/open5gs/amf.yaml:254:#      tac: [22, 28]
+/etc/open5gs/amf.yaml:255:#    - plmn_id:
+/etc/open5gs/amf.yaml:256:#        mcc: 006
+/etc/open5gs/amf.yaml:257:#        mnc: 06
+/etc/open5gs/amf.yaml:258:#      tac: [30-32, 34, 36-38, 40-42, 44, 46, 48]
+/etc/open5gs/amf.yaml:259:#    - plmn_id:
+/etc/open5gs/amf.yaml:260:#        mcc: 007
+/etc/open5gs/amf.yaml:261:#        mnc: 07
+/etc/open5gs/amf.yaml:262:#      tac: 50
+/etc/open5gs/amf.yaml:263:#    - plmn_id:
+/etc/open5gs/amf.yaml:264:#        mcc: 008
+/etc/open5gs/amf.yaml:265:#        mnc: 08
+/etc/open5gs/amf.yaml:266:#      tac: 60
+/etc/open5gs/amf.yaml:267:#    - plmn_id:
+/etc/open5gs/amf.yaml:268:#        mcc: 009
+/etc/open5gs/amf.yaml:269:#        mnc: 09
+/etc/open5gs/amf.yaml:270:#      tac: [70, 80]
+/etc/open5gs/amf.yaml:273:#  plmn_support:
+/etc/open5gs/amf.yaml:274:#    - plmn_id:
+/etc/open5gs/amf.yaml:275:#        mcc: 999
+/etc/open5gs/amf.yaml:276:#        mnc: 70
+/etc/open5gs/amf.yaml:278:#        - sst: 1
+/etc/open5gs/amf.yaml:279:#          sd: 010000
+/etc/open5gs/amf.yaml:280:#    - plmn_id:
+/etc/open5gs/amf.yaml:281:#        mcc: 999
+/etc/open5gs/amf.yaml:282:#        mnc: 70
+/etc/open5gs/amf.yaml:284:#        - sst: 1
+/etc/open5gs/amf.yaml:289:#    - plmn_id:
+/etc/open5gs/amf.yaml:291:#        mcc: 001
+/etc/open5gs/amf.yaml:292:#        mnc: 01
+/etc/open5gs/amf.yaml:293:#    - plmn_id:
+/etc/open5gs/amf.yaml:294:#        mcc: 002
+/etc/open5gs/amf.yaml:295:#        mnc: 02
+/etc/open5gs/amf.yaml:296:#    - plmn_id:
+/etc/open5gs/amf.yaml:297:#        mcc: 999
+/etc/open5gs/amf.yaml:298:#        mnc: 70
+/etc/open5gs/smf.yaml:38:    - subnet: 10.45.0.0/24
+/etc/open5gs/smf.yaml:40:      dnn: internet
+/etc/open5gs/smf.yaml:41:    - subnet: 10.45.1.0/24
+/etc/open5gs/smf.yaml:43:      dnn: monitoring
+/etc/open5gs/smf.yaml:44:    - subnet: 10.45.2.0/24
+/etc/open5gs/smf.yaml:46:      dnn: imagerie
+/etc/open5gs/smf.yaml:47:    - subnet: 2001:db8:cafe::/48
+/etc/open5gs/smf.yaml:75:#        - sst: 1
+/etc/open5gs/smf.yaml:76:#          dnn:
+/etc/open5gs/smf.yaml:82:#        - sst: 1
+/etc/open5gs/smf.yaml:83:#          sd: 009000
+/etc/open5gs/smf.yaml:84:#          dnn:
+/etc/open5gs/smf.yaml:91:#        - sst: 1
+/etc/open5gs/smf.yaml:92:#          dnn:
+/etc/open5gs/smf.yaml:95:#        - plmn_id:
+/etc/open5gs/smf.yaml:96:#            mcc: 999
+/etc/open5gs/smf.yaml:97:#            mnc: 70
+/etc/open5gs/smf.yaml:98:#          tac: 1
+/etc/open5gs/smf.yaml:106:#        - sst: 1
+/etc/open5gs/smf.yaml:107:#          dnn:
+/etc/open5gs/smf.yaml:110:#        - plmn_id:
+/etc/open5gs/smf.yaml:111:#            mcc: 999
+/etc/open5gs/smf.yaml:112:#            mnc: 70
+/etc/open5gs/smf.yaml:113:#          tac:
+/etc/open5gs/smf.yaml:116:#        - sst: 2
+/etc/open5gs/smf.yaml:117:#          sd: 000080
+/etc/open5gs/smf.yaml:118:#          dnn:
+/etc/open5gs/smf.yaml:122:#        - sst: 4
+/etc/open5gs/smf.yaml:123:#          dnn:
+/etc/open5gs/smf.yaml:126:#        - plmn_id:
+/etc/open5gs/smf.yaml:127:#            mcc: 999
+/etc/open5gs/smf.yaml:128:#            mnc: 70
+/etc/open5gs/smf.yaml:129:#          tac:
+/etc/open5gs/smf.yaml:136:#        - sst: 1
+/etc/open5gs/smf.yaml:137:#          dnn:
+/etc/open5gs/smf.yaml:139:#        - sst: 1
+/etc/open5gs/smf.yaml:140:#          sd: 000080
+/etc/open5gs/smf.yaml:141:#          dnn:
+/etc/open5gs/smf.yaml:144:#        - sst: 1
+/etc/open5gs/smf.yaml:145:#          sd: 009000
+/etc/open5gs/smf.yaml:146:#          dnn:
+/etc/open5gs/smf.yaml:148:#        - sst: 2
+/etc/open5gs/smf.yaml:149:#          dnn:
+/etc/open5gs/smf.yaml:151:#        - sst: 3
+/etc/open5gs/smf.yaml:152:#          sd: 123456
+/etc/open5gs/smf.yaml:153:#          dnn:
+/etc/open5gs/smf.yaml:156:#        - plmn_id:
+/etc/open5gs/smf.yaml:157:#            mcc: 999
+/etc/open5gs/smf.yaml:158:#            mnc: 70
+/etc/open5gs/smf.yaml:159:#          tac: [1, 2, 3]
+/etc/open5gs/smf.yaml:160:#        - plmn_id:
+/etc/open5gs/smf.yaml:161:#            mcc: 999
+/etc/open5gs/smf.yaml:162:#            mnc: 70
+/etc/open5gs/smf.yaml:163:#          tac: 4
+/etc/open5gs/smf.yaml:164:#        - plmn_id:
+/etc/open5gs/smf.yaml:165:#            mcc: 999
+/etc/open5gs/smf.yaml:166:#            mnc: 70
+/etc/open5gs/smf.yaml:167:#          tac:
+/etc/open5gs/smf.yaml:170:#        - plmn_id:
+/etc/open5gs/smf.yaml:171:#            mcc: 999
+/etc/open5gs/smf.yaml:172:#            mnc: 70
+/etc/open5gs/smf.yaml:173:#          tac:
+/etc/open5gs/smf.yaml:176:#        - plmn_id:
+/etc/open5gs/smf.yaml:177:#            mcc: 999
+/etc/open5gs/smf.yaml:178:#            mnc: 70
+/etc/open5gs/smf.yaml:179:#          tac:
+/etc/open5gs/smf.yaml:184:#        - sst: 4
+/etc/open5gs/smf.yaml:185:#          dnn:
+/etc/open5gs/smf.yaml:188:#        - plmn_id:
+/etc/open5gs/smf.yaml:189:#            mcc: 999
+/etc/open5gs/smf.yaml:190:#            mnc: 70
+/etc/open5gs/smf.yaml:191:#          tac: 99
+/etc/open5gs/smf.yaml:354:#          tac: 1
+/etc/open5gs/smf.yaml:356:#          tac: [3,5,8]
+/etc/open5gs/smf.yaml:363:#          dnn: ims
+/etc/open5gs/smf.yaml:365:#          dnn: [internet, web]
+/etc/open5gs/smf.yaml:401:#    - subnet: 10.45.0.0/16
+/etc/open5gs/smf.yaml:403:#      dnn: internet
+/etc/open5gs/smf.yaml:404:#    - subnet: 2001:db8:cafe::/48
+/etc/open5gs/smf.yaml:405:#      dnn: internet
+/etc/open5gs/smf.yaml:406:#    - subnet: 10.46.0.0/16
+/etc/open5gs/smf.yaml:408:#      dnn: ims
+/etc/open5gs/smf.yaml:409:#    - subnet: 2001:db8:babe::/48
+/etc/open5gs/smf.yaml:410:#      dnn: ims
+/etc/open5gs/smf.yaml:414:#    - subnet: 10.45.0.0/16
+/etc/open5gs/smf.yaml:420:#    - subnet: 2001:db8:cafe::/48
+/etc/open5gs/upf.yaml:22:    - subnet: 10.45.0.0/24
+/etc/open5gs/upf.yaml:24:      dnn: internet
+/etc/open5gs/upf.yaml:25:    - subnet: 10.45.1.0/24
+/etc/open5gs/upf.yaml:27:      dnn: monitoring
+/etc/open5gs/upf.yaml:28:    - subnet: 10.45.2.0/24
+/etc/open5gs/upf.yaml:30:      dnn: imagerie
+/etc/open5gs/upf.yaml:31:    - subnet: 2001:db8:cafe::/48
+/etc/open5gs/upf.yaml:54:#        advertise: upf1.5gc.mnc001.mcc001.3gppnetwork.org
+/etc/open5gs/upf.yaml:83:#    - subnet: 10.45.0.0/16
+/etc/open5gs/upf.yaml:85:#      dnn: internet
+/etc/open5gs/upf.yaml:86:#    - subnet: 2001:db8:cafe::/48
+/etc/open5gs/upf.yaml:87:#      dnn: internet
+/etc/open5gs/upf.yaml:89:#    - subnet: 10.46.0.0/16
+/etc/open5gs/upf.yaml:91:#      dnn: ims
+/etc/open5gs/upf.yaml:93:#    - subnet: 2001:db8:babe::/48
+/etc/open5gs/upf.yaml:94:#      dnn: ims
+/etc/open5gs/nssf.yaml:24:            sst: 1
+/etc/open5gs/nssf.yaml:27:            sst: 2
+/etc/open5gs/nssf.yaml:73:#            sst: 1
+/etc/open5gs/nssf.yaml:76:#            sst: 1
+/etc/open5gs/nssf.yaml:77:#            sd: 000080
+/etc/open5gs/nssf.yaml:80:#            sst: 1
+/etc/open5gs/nssf.yaml:81:#            sd: 009000
+/etc/open5gs/nssf.yaml:155:#            sst: 1
+/etc/open5gs/nssf.yaml:180:#            sst: 1
+/etc/open5gs/nssf.yaml:205:#            sst: 1
+--- Règles tc (goulot de 50 Mbit/s, classes HTB, filtre)
+class htb 1:10 parent 1:1 leaf 10: prio 0 rate 10Mbit ceil 50Mbit burst 64Kb cburst 64Kb 
+class htb 1:1 root rate 50Mbit ceil 50Mbit burst 64Kb cburst 64Kb 
+class htb 1:20 parent 1:1 leaf 20: prio 1 rate 40Mbit ceil 50Mbit burst 64Kb cburst 64Kb 
+filter parent 1: protocol ip pref 1 u32 chain 0 
+filter parent 1: protocol ip pref 1 u32 chain 0 fh 800: ht divisor 1 
+filter parent 1: protocol ip pref 1 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 *flowid 1:10 not_in_hw 
+  match 0a2d0100/ffffff00 at 16

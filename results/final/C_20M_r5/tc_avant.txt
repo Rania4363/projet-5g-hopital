@@ -1,0 +1,6 @@
+class htb 1:20 root prio 0 rate 50Mbit ceil 50Mbit burst 64Kb cburst 64Kb 
+ Sent 773021424 bytes 649105 pkt (dropped 0, overlimits 8174 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 649105 borrowed: 0 giants: 0
+ tokens: 163618 ctokens: 163618
+

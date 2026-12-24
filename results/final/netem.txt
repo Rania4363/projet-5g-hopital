@@ -1,0 +1,23 @@
+--- sans délai
+PING 10.45.0.1 (10.45.0.1) 56(84) bytes of data.
+64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=0.946 ms
+64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=2.11 ms
+64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=4.62 ms
+64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=2.79 ms
+64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=2.11 ms
+
+--- 10.45.0.1 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4006ms
+rtt min/avg/max/mdev = 0.946/2.514/4.619/1.207 ms
+--- netem delay 20ms
+qdisc netem 801a: root refcnt 2 limit 1000 delay 20ms
+PING 10.45.0.1 (10.45.0.1) 56(84) bytes of data.
+64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=22.8 ms
+64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=50.5 ms
+64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=22.2 ms
+64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=22.8 ms
+64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=22.6 ms
+
+--- 10.45.0.1 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4003ms
+rtt min/avg/max/mdev = 22.221/28.175/50.466/11.147 ms
